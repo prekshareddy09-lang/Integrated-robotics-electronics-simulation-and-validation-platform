@@ -1,0 +1,9 @@
+test,result,details
+Total transmitted frames,PASS,Found 4000
+Total received frames,PASS,Found 4000
+Valid CAN identifiers,PASS,Expected IDs: 0x201 and 0x202
+Frame count 0x201,PASS,"TX=2000, RX=2000"
+Frame count 0x202,PASS,"TX=2000, RX=2000"
+Transmission status,PASS,All frames must have SENT status
+CAN payload integrity,PASS,All transmitted payloads compared against received payloads
+Sensor data decoding,PASS,Received axes compared against decoded payload values

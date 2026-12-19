@@ -1,0 +1,13 @@
+subsystem,test,result,details
+Battery,Battery: SOC decreases consistently,PASS,Final SOC = 1.20%
+Battery,Battery: Undervoltage cutoff reached,PASS,Minimum terminal voltage = 9.000 V
+Battery,Battery: Current within protection limit,PASS,Maximum current = 2.000 A; limit = 2.5 A
+Battery,Battery: Final protection status,PASS,Status = FAULT; faults = UNDERVOLTAGE
+Buck,Buck: Regulation at all input voltages,PASS,4 operating points; maximum error = 0.000012 V
+Buck,Buck: Output within 10 mV of target,PASS,Target = 5.000 V; maximum error = 0.000012 V
+Fault injection,Fault injection: All scenarios classified,PASS,"Scenario results = {'NORMAL_OPERATION': True, 'UNDERVOLTAGE_FAULT': True, 'OVERCURRENT_FAULT': True, 'MULTIPLE_FAULT': True}"
+IMU,IMU: Roll estimation accuracy,PASS,Roll RMSE = 0.2611 degrees; limit = 1 degree
+IMU,IMU: Pitch estimation accuracy,PASS,Pitch RMSE = 0.5631 degrees; limit = 1 degree
+IMU,IMU: Sample count,PASS,Samples = 2000
+CAN,CAN: Telemetry integrity,PASS,8 validation checks
+CAN,CAN: Source-to-receiver accuracy,PASS,Maximum source error = 0.0004999

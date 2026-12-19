@@ -1,0 +1,5 @@
+can_id,voltage_volts,current_amps,soc_percent,protection_status,undervoltage,overcurrent,payload_hex
+0x102,,,,NORMAL,False,False,0000000000000000
+0x102,,,,FAULT,True,False,0101000000000000
+0x102,,,,FAULT,False,True,0102000000000000
+0x102,,,,FAULT,True,True,0103000000000000

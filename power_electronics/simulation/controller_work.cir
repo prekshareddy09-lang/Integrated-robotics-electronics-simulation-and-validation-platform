@@ -1,0 +1,38 @@
+
+* ROBOTICS DC-DC BUCK CONVERTER
+* 12V INPUT TO 5V OUTPUT
+* PWM DUTY CYCLE TUNING
+
+V1 vin 0 DC 12.6
+
+* 20kHz PWM, 44.5% duty cycle
+VGATE gate 0 PULSE(0 5 0 10n 10n 21.170368u 50u)
+
+* Controlled switch
+S1 vin sw gate 0 SWMOD
+.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5 Vh=0.1)
+
+* Freewheeling diode
+D1 0 sw DFREE
+.model DFREE D(Is=1n Rs=0.02 N=1)
+
+* Output filter
+L1 sw vout 220u
+C1 vout 0 470u
+
+* 5 ohm load
+RLOAD vout 0 5
+
+.control
+set noaskquit
+tran 0.1u 10m
+
+meas tran VOUT_AVG AVG v(vout) FROM=8m TO=10m
+meas tran VOUT_MIN MIN v(vout) FROM=8m TO=10m
+meas tran VOUT_MAX MAX v(vout) FROM=8m TO=10m
+
+
+
+.endc
+.end
+
